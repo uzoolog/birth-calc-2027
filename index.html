@@ -222,6 +222,28 @@
   .split-k{display:block;font-size:10px;letter-spacing:.07em;color:var(--ink3);margin-bottom:1px}
   .split-v{font-size:12.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 
+  /* ── compare ────────────────────────────── */
+  .cmp{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule)}
+  .cmp-k{margin:0 0 8px;font-size:10px;letter-spacing:.07em;color:var(--ink3)}
+  .ctab{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px}
+  .ctab th,.ctab td{padding:6px 0;text-align:right;vertical-align:middle;white-space:nowrap}
+  .ctab thead th{font-size:9.5px;font-weight:500;letter-spacing:.05em;color:var(--ink3);padding-bottom:6px}
+  .ctab thead th.on{color:var(--ink);font-weight:600}
+  .ctab thead .h-l{text-align:left}
+  .ctab tbody tr:first-child th,.ctab tbody tr:first-child td{
+    padding-top:9px;border-top:1px solid var(--rule2);
+  }
+  .ctab tbody th{text-align:left;font-size:11.5px;font-weight:500;color:var(--ink2)}
+  .ctab tbody td{
+    color:var(--ink2);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+    letter-spacing:-.02em;
+  }
+  .ctab tbody tr+tr th,.ctab tbody tr+tr td{border-top:1px solid var(--rule)}
+  .ctab td.cmpd{font-weight:600;color:var(--accent)}
+  .ctab td.cmpd.down{color:var(--ink2)}
+  .ctab td.cmpd.zero{color:var(--ink3);font-weight:400;letter-spacing:0}
+  .cmp-note{margin:9px 0 0;font-size:10.5px;line-height:1.66;color:var(--ink3)}
+
   /* ── fineprint ──────────────────────────── */
   .fineprint{
     margin:20px 0 0;padding-left:12px;border-left:2px solid var(--rule2);
@@ -342,6 +364,9 @@
     .gtab thead th{font-size:9px;letter-spacing:.03em}
     .gtab tbody th,.gtab tbody td{font-size:10.5px}
     .gtab .u{font-size:9px}
+    .ctab{font-size:10.5px}
+    .ctab thead th{font-size:9px;letter-spacing:.03em}
+    .ctab tbody th,.ctab tbody td{font-size:10.5px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important}
@@ -367,8 +392,8 @@
     <section class="pick">
       <div class="pick-head"><span class="no">01</span><h2 id="h-year">출생 연도</h2></div>
       <div class="seg" role="radiogroup" aria-labelledby="h-year">
-        <label class="seg-item is-on" data-for="year"><input type="radio" name="year" value="2027" checked><span class="seg-t">2027년<small>새 제도 적용</small></span></label>
-        <label class="seg-item" data-for="year"><input type="radio" name="year" value="2026"><span class="seg-t">2026년<small>지금 제도</small></span></label>
+        <label class="seg-item is-on" data-for="year"><input type="radio" name="year" value="2027" checked><span class="seg-t">2027 기준</span></label>
+        <label class="seg-item" data-for="year"><input type="radio" name="year" value="2026"><span class="seg-t">2026 기준</span></label>
       </div>
       <p class="pick-note" id="note-year"></p>
     </section>
@@ -471,6 +496,37 @@
       <div><span class="split-k">바우처 · 포인트</span><span class="split-v num" id="split-voucher">₩0</span></div>
       <div><span class="split-k">물품 · 서비스</span><span class="split-v num" id="split-goods">₩0</span></div>
     </div>
+
+    <div class="cmp">
+      <p class="cmp-k">같은 조건 · 제도별 비교</p>
+      <table class="ctab">
+        <caption class="sr">지금 고른 지역·아이 순서·소득·산후조리 조건 그대로 2026 기준과 2027 기준을 비교합니다.</caption>
+        <colgroup><col style="width:28.5%"><col style="width:22.25%"><col style="width:22.25%"><col style="width:27%"></colgroup>
+        <thead>
+          <tr>
+            <th class="h-l" scope="col"><span class="sr">기간</span></th>
+            <th scope="col" id="cmp-h-6">2026 기준</th>
+            <th scope="col" id="cmp-h-7" class="on">2027 기준</th>
+            <th scope="col">차이</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">출산 전후 2년</th>
+            <td id="cmp-near-6">—</td>
+            <td id="cmp-near-7">—</td>
+            <td class="cmpd" id="cmp-near-d">—</td>
+          </tr>
+          <tr>
+            <th scope="row">만 13세 미만</th>
+            <td id="cmp-long-6">—</td>
+            <td id="cmp-long-7">—</td>
+            <td class="cmpd" id="cmp-long-d">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="cmp-note">단위는 원. 2026 기준은 아동수당이 만 9세에서 끝나서, 만 13세까지 같은 기간으로 맞춰 계산했어요.</p>
+    </div>
   </section>
 
   <p class="fineprint" id="fineprint"></p>
@@ -523,8 +579,8 @@
     { key:'child', no:'04', title:'2~12세' }   // 제목은 연도에 맞게 render에서 바꿔 쓴다
   ];
 
-  function build(){
-    var y = state.year, r = state.region, c = state.child, income = state.income;
+  function build(year){
+    var y = year || state.year, r = state.region, c = state.child, income = state.income;
     var doumi = state.doumi, careV = state.care;
     var seoul = (r === 'seoul' || r === 'gangnam');
     var gangnam = (r === 'gangnam');
@@ -588,6 +644,11 @@
     return list.reduce(function(s,it){ return s + (it.out ? 0 : it.a); }, 0);
   }
 
+  function totals(P){
+    var near = sum(P.preg) + sum(P.birth) + sum(P.baby);
+    return { near: near, long: near + sum(P.child) };
+  }
+
   function itemHTML(it){
     var cls = 'item' + (it.out ? ' is-out' : '') + (it.t === 'free' ? ' is-free' : '');
     var tag = '';
@@ -631,11 +692,29 @@
     document.getElementById('run-near').innerHTML = '<span class="cur2">₩</span>' + amt(near);
     document.getElementById('run-long').innerHTML = '<span class="cur2">₩</span>' + amt(long);
 
+    // 제도별 비교 (2026 기준 ↔ 2027 기준, 다른 조건은 그대로)
+    var t26 = totals(build('2026'));
+    var t27 = totals(build('2027'));
+    function putCmp(id, n){ document.getElementById(id).textContent = amt(n); }
+    function putDiff(id, n){
+      var el = document.getElementById(id);
+      el.textContent = n === 0 ? '—' : (n > 0 ? '+' : '−') + amt(Math.abs(n));
+      el.className = 'cmpd' + (n === 0 ? ' zero' : (n > 0 ? '' : ' down'));
+    }
+    putCmp('cmp-near-6', t26.near);
+    putCmp('cmp-near-7', t27.near);
+    putDiff('cmp-near-d', t27.near - t26.near);
+    putCmp('cmp-long-6', t26.long);
+    putCmp('cmp-long-7', t27.long);
+    putDiff('cmp-long-d', t27.long - t26.long);
+    document.getElementById('cmp-h-6').classList.toggle('on', !is27);
+    document.getElementById('cmp-h-7').classList.toggle('on', is27);
+
     var sub = document.getElementById('total-near-sub');
     if (is27){
-      sub.textContent = '출산일부터 24개월 · 2027년 7월 개편 예상 포함';
+      sub.textContent = '출산일부터 24개월 · 2027 기준';
     } else {
-      sub.textContent = '출산일부터 24개월 · 지금 제도 기준';
+      sub.textContent = '출산일부터 24개월 · 2026 기준';
     }
 
     document.getElementById('long-label').textContent = is27 ? '만 13세 미만 누적' : '만 9세 미만 누적';
