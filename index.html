@@ -111,8 +111,10 @@
     background:transparent;transition:background .15s,border-color .15s;
   }
   .row-t{font-size:15px;color:var(--ink2);transition:color .15s}
+  .row-t small{display:block;font-size:10.5px;font-weight:400;color:var(--ink3);margin-top:1px;line-height:1.45;letter-spacing:.01em;transition:color .15s}
   .row.is-on .tick{background:var(--accent);border-color:var(--accent)}
   .row.is-on .row-t{color:var(--ink);font-weight:600}
+  .row.is-on .row-t small{color:var(--accent)}
   .row input:focus-visible ~ .tick{outline:2px solid var(--accent);outline-offset:3px}
 
   .switch-row{
@@ -223,8 +225,13 @@
   .split-v{font-size:12.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 
   /* ── compare ────────────────────────────── */
-  .cmp{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule)}
-  .cmp-k{margin:0 0 8px;font-size:10px;letter-spacing:.07em;color:var(--ink3)}
+  .cmp{margin-top:28px}
+  .cmp-k{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--ink);
+    font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--ink);
+  }
+  .cmp-k span{font-size:10.5px;font-weight:400;letter-spacing:.05em;color:var(--ink3);white-space:nowrap}
   .ctab{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px}
   .ctab th,.ctab td{padding:6px 0;text-align:right;vertical-align:middle;white-space:nowrap}
   .ctab thead th{font-size:9.5px;font-weight:500;letter-spacing:.05em;color:var(--ink3);padding-bottom:6px}
@@ -318,15 +325,19 @@
   .runner.is-off{transform:translateY(105%)}
   .runner-in{
     max-width:568px;margin:0 auto;padding:0 24px;
-    display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
+    display:grid;grid-template-columns:1fr 1px 1fr;
+    align-items:end;column-gap:13px;
   }
   .runner-col{display:flex;flex-direction:column;min-width:0}
   .runner-col.r{align-items:flex-end;text-align:right}
-  .runner-k{font-size:9.5px;letter-spacing:.12em;color:var(--ink3);line-height:1.5;white-space:nowrap}
-  .runner-v{font-size:19px;font-weight:700;letter-spacing:-.035em;line-height:1.2;white-space:nowrap}
-  .runner-v .cur2{font-size:.7em;font-weight:600;letter-spacing:0;margin-right:4px;color:var(--ink2);vertical-align:.08em}
-  .runner-v2{font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-.02em;line-height:1.6;white-space:nowrap}
-  .runner-v2 .cur2{font-size:.78em;letter-spacing:0;margin-right:1px;color:var(--ink3);vertical-align:.06em}
+  .runner-div{width:1px;height:27px;background:var(--rule2);justify-self:center;margin-bottom:1px}
+  .runner-k{font-size:9.5px;letter-spacing:.1em;color:var(--ink3);line-height:1.5;white-space:nowrap}
+  .runner-v{
+    font-size:clamp(16.5px,4.9vw,19px);font-weight:700;color:var(--ink);
+    letter-spacing:-.04em;line-height:1.25;white-space:nowrap;
+    font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+  }
+  .runner-v .cur2{font-size:.72em;font-weight:600;letter-spacing:0;margin-right:3px;color:var(--ink2);vertical-align:.07em}
 
   /* ── footer ─────────────────────────────── */
   .foot{
@@ -484,6 +495,16 @@
       <p class="pick-note" id="note-care"></p>
     </section>
 
+    <section class="pick">
+      <div class="pick-head"><span class="no">06</span><h2 id="h-nursery">0~1세 돌봄</h2></div>
+      <div class="rows" role="radiogroup" aria-labelledby="h-nursery">
+        <label class="row is-on" data-for="nursery"><input type="radio" name="nursery" value="home" checked><span class="tick"></span><span class="row-t">가정보육<small>부모가 집에서 돌봄</small></span></label>
+        <label class="row" data-for="nursery"><input type="radio" name="nursery" value="from1"><span class="tick"></span><span class="row-t">1세(돌)부터 어린이집<small>0세는 가정, 1세부터 어린이집</small></span></label>
+        <label class="row" data-for="nursery"><input type="radio" name="nursery" value="from0"><span class="tick"></span><span class="row-t">0세부터 어린이집<small>생후 12개월 전부터 어린이집</small></span></label>
+      </div>
+      <p class="pick-note" id="note-nursery"></p>
+    </section>
+
   </div>
 
   <section class="result" id="result">
@@ -498,9 +519,9 @@
     </div>
 
     <div class="cmp">
-      <p class="cmp-k">같은 조건 · 제도별 비교</p>
+      <p class="cmp-k">같은 조건 · 제도별 비교<span>2026 ↔ 2027</span></p>
       <table class="ctab">
-        <caption class="sr">지금 고른 지역·아이 순서·소득·산후조리 조건 그대로 2026 기준과 2027 기준을 비교합니다.</caption>
+        <caption class="sr">지금 고른 지역·아이 순서·소득·산후조리·0~1세 돌봄 조건 그대로 2026 기준과 2027 기준을 비교합니다.</caption>
         <colgroup><col style="width:28.5%"><col style="width:22.25%"><col style="width:22.25%"><col style="width:27%"></colgroup>
         <thead>
           <tr>
@@ -525,7 +546,7 @@
           </tr>
         </tbody>
       </table>
-      <p class="cmp-note">단위는 원. 2026 기준은 아동수당이 만 9세에서 끝나서, 만 13세까지 같은 기간으로 맞춰 계산했어요.</p>
+      <p class="cmp-note">단위는 원. 2026 기준은 아동수당이 만 9세에서 끝나서, 만 13세까지 같은 기간으로 맞춰 계산했어요. 0~1세 금액은 고른 돌봄 방식을 양쪽에 똑같이 넣었어요.</p>
     </div>
   </section>
 
@@ -560,13 +581,14 @@
 <div class="runner" id="runner" aria-hidden="true">
   <div class="runner-in">
     <div class="runner-col"><span class="runner-k">출산 전후 2년</span><span class="runner-v num" id="run-near"><span class="cur2">₩</span>0</span></div>
-    <div class="runner-col r"><span class="runner-k" id="run-long-k">만 13세 미만</span><span class="runner-v2 num" id="run-long"><span class="cur2">₩</span>0</span></div>
+    <span class="runner-div" aria-hidden="true"></span>
+    <div class="runner-col r"><span class="runner-k" id="run-long-k">만 13세 미만</span><span class="runner-v num" id="run-long"><span class="cur2">₩</span>0</span></div>
   </div>
 </div>
 
 <script>
 (function(){
-  var state = { year:'2027', region:'gangnam', child:'first', income:true, doumi:true, care:true };
+  var state = { year:'2027', region:'gangnam', child:'first', income:true, doumi:true, care:true, nursery:'home' };
 
   var nf = new Intl.NumberFormat('ko-KR');
   function won(n){ return '₩' + nf.format(n); }
@@ -581,7 +603,7 @@
 
   function build(year){
     var y = year || state.year, r = state.region, c = state.child, income = state.income;
-    var doumi = state.doumi, careV = state.care;
+    var doumi = state.doumi, careV = state.care, nursery = state.nursery;
     var seoul = (r === 'seoul' || r === 'gangnam');
     var gangnam = (r === 'gangnam');
     var second = (c === 'second');
@@ -622,12 +644,26 @@
       P.birth.push({n:'강남구 산후건강관리비', d:'산후도우미 본인부담금 환급이라 도우미를 안 쓰면 받지 않아요.', w:'정부24 · 방문 신청', a:0, t:'c', out:true, why:'이용 안 함'});
     }
 
-    // 0~1세
+    // 0~1세 — 돌봄 방식(가정보육 / 1세부터 어린이집 / 0세부터 어린이집)에 따라 갈립니다
     if (is2027){
-      P.baby.push({n:'아동기본수당 (0~1세)', d:'월 50만 원 × 24개월. 현금 10만 + 지역상품권 10만 + 가정양육 30만.', w:'복지로', a:12000000, t:'c', est:true});
+      P.baby.push({n:'아동기본수당 (0~1세)', d:'월 20만 원(현금 10만 + 지역상품권 10만) × 24개월. 돌봄 방식과 상관없이 들어와요.', w:'복지로', a:4800000, t:'c', est:true});
+      var homeMo = (nursery === 'home') ? 24 : (nursery === 'from1' ? 12 : 0);
+      if (homeMo === 0){
+        P.baby.push({n:'가정양육 지원 (0~1세)', d:'0세부터 어린이집을 쓰면 가정양육 지원 30만 원은 나오지 않아요.', w:'복지로', a:0, t:'c', out:true, why:'어린이집 이용'});
+      } else {
+        P.baby.push({n:'가정양육 지원 (0~1세)', d: homeMo === 24
+          ? '집에서 기르는 동안 월 30만 원 × 24개월. 아동기본수당에 얹혀서 함께 들어와요.'
+          : '0세 12개월만 월 30만 원. 1세부터 어린이집을 쓰면 이 몫은 빠져요.', w:'복지로', a: homeMo * 300000, t:'c', est:true});
+      }
     } else {
-      P.baby.push({n:'부모급여 (0~1세)', d:'0세 월 100만 원, 1세 월 50만 원. 24개월 동안.', w:'복지로', a:18000000, t:'c'});
-      P.baby.push({n:'아동수당 (0~1세)', d:'월 ' + (monthly/10000) + '만 원 × 24개월.', w:'복지로 · 주민센터', a: monthly * 24, t:'c'});
+      if (nursery === 'home'){
+        P.baby.push({n:'부모급여 (0~1세)', d:'0세 월 100만 원 × 12개월 + 1세 월 50만 원 × 12개월. 전액 현금으로 들어와요.', w:'복지로', a:18000000, t:'c'});
+      } else if (nursery === 'from1'){
+        P.baby.push({n:'부모급여 (0~1세)', d:'0세 월 100만 원 × 12개월. 1세는 어린이집 보육료 바우처 51.5만 원으로 대신 지원되고 부모급여 추가 현금은 0원이에요.', w:'복지로', a:12000000, t:'c'});
+      } else {
+        P.baby.push({n:'부모급여 (0~1세)', d:'0세반 보육료 바우처 58.4만 원을 뺀 차액 (100만 − 58.4만 = 41.6만) × 12개월. 1세는 추가 현금 0원이에요.', w:'복지로', a:4992000, t:'c'});
+      }
+      P.baby.push({n:'아동수당 (0~1세)', d:'월 ' + (monthly/10000) + '만 원 × 24개월. 돌봄 방식과 상관없이 들어와요.', w:'복지로 · 주민센터', a: monthly * 24, t:'c'});
     }
 
     // 2~12세 (만 13세 미만)
@@ -770,6 +806,22 @@
     document.getElementById('note-care').innerHTML = careNotes.join(' ') || '산후도우미 지원과 서울형 산후조리경비를 받는 걸로 계산했어요.';
     document.getElementById('row-care').style.display = seoul ? '' : 'none';
 
+    var monthly26 = (state.region === 'nonmetro') ? 105000 : 100000;
+    var nn = document.getElementById('note-nursery');
+    if (is27){
+      nn.innerHTML = state.nursery === 'home'
+        ? '0~1세 24개월 <b>월 50만 원</b>(현금 10만 + 지역상품권 10만 + 가정양육 30만) = <b>1,200만 원</b>.'
+        : state.nursery === 'from1'
+        ? '0세 12개월 월 50만 + 1세 12개월 월 20만 = <b>840만 원</b>. 가정양육 30만 원이 1세 12개월 빠진 금액이에요.'
+        : '0~1세 24개월 월 20만 원 = <b>480만 원</b>. 가정양육 30만 원 × 24개월(720만 원)이 통째로 빠진 금액이에요.';
+    } else {
+      nn.innerHTML = state.nursery === 'home'
+        ? '부모급여 0세 월 100만 + 1세 월 50만 = <b>1,800만 원</b>, 전액 현금. 아동수당 월 ' + (monthly26/10000) + '만 원 × 24개월은 따로 들어와요.'
+        : state.nursery === 'from1'
+        ? '부모급여 0세 월 100만 원 × 12개월 = <b>1,200만 원</b>. 1세는 1세반 보육료(51.5만 원)가 부모급여(50만 원)보다 커서 추가 현금이 0원이에요.'
+        : '0세 현금 차액 (100만 − 58.4만 = 41.6만) × 12개월 = <b>499.2만 원</b>. 0세반 보육료 바우처 58.4만 원은 따로 지원되고, 1세 추가 현금은 0원이에요.';
+    }
+
     var fp = document.getElementById('fineprint');
     fp.innerHTML = is27
       ? '<b>2027년 1~6월에 태어나면</b> 기존 급여를 먼저 받고 7월에 차액을 정산해요. 아동기본수당 지급 연령은 해마다 한 살씩 올라 2030년 만 13세 미만까지 넓어지고, 그래서 2027년생은 2~12세(132개월)까지 받아요. 아이맞이지원금과 아동기본수당은 시행령과 신청 방식이 출산 전에 확정되니, 몽땅정보통과 복지로 공지를 한 번 더 확인하세요.'
@@ -780,7 +832,7 @@
     todo.style.display = (state.region === 'seoul' || state.region === 'gangnam') ? '' : 'none';
 
     // URL hash
-    var h = '#y=' + state.year + '&r=' + state.region + '&c=' + state.child + '&i=' + (state.income ? 1 : 0) + '&d=' + (state.doumi ? 1 : 0) + '&s=' + (state.care ? 1 : 0);
+    var h = '#y=' + state.year + '&r=' + state.region + '&c=' + state.child + '&i=' + (state.income ? 1 : 0) + '&d=' + (state.doumi ? 1 : 0) + '&s=' + (state.care ? 1 : 0) + '&n=' + state.nursery;
     try { history.replaceState(null, '', h); } catch(e){}
   }
 
@@ -799,6 +851,7 @@
     state.year = document.querySelector('input[name="year"]:checked').value;
     state.region = document.querySelector('input[name="region"]:checked').value;
     state.child = document.querySelector('input[name="child"]:checked').value;
+    state.nursery = document.querySelector('input[name="nursery"]:checked').value;
     state.income = document.getElementById('income').checked;
     state.doumi = document.getElementById('doumi').checked;
     state.care = document.getElementById('care').checked;
@@ -819,13 +872,15 @@
     if (p.d === '1') state.doumi = true;
     if (p.s === '0') state.care = false;
     if (p.s === '1') state.care = true;
+    if (p.n === 'home' || p.n === 'from1' || p.n === 'from0') state.nursery = p.n;
 
     document.querySelectorAll('input[name="year"]').forEach(function(i){ i.checked = (i.value === state.year); });
     document.querySelectorAll('input[name="region"]').forEach(function(i){ i.checked = (i.value === state.region); });
     document.querySelectorAll('input[name="child"]').forEach(function(i){ i.checked = (i.value === state.child); });
+    document.querySelectorAll('input[name="nursery"]').forEach(function(i){ i.checked = (i.value === state.nursery); });
   })();
 
-  document.querySelectorAll('input[name="year"],input[name="region"],input[name="child"],#income,#doumi,#care').forEach(function(input){
+  document.querySelectorAll('input[name="year"],input[name="region"],input[name="child"],input[name="nursery"],#income,#doumi,#care').forEach(function(input){
     input.addEventListener('change', function(){
       readInputs();
       syncUI();
