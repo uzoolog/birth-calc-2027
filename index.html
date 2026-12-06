@@ -141,6 +141,59 @@
   }
   .pick-note b{color:var(--ink2);font-weight:500}
 
+  /* ── income guide ───────────────────────── */
+  .qbtn{
+    position:relative;appearance:none;-webkit-appearance:none;padding:0;margin:0 0 0 -3px;align-self:center;
+    width:18px;height:18px;flex:none;border:1px solid var(--rule2);border-radius:50%;
+    background:transparent;cursor:pointer;
+    font-family:var(--serif);font-size:11px;line-height:1;color:var(--ink3);
+    transition:color .15s,border-color .15s,background .15s;
+  }
+  .qbtn::after{content:"";position:absolute;inset:-11px;border-radius:50%}
+  .qbtn:hover{color:var(--accent);border-color:var(--accent)}
+  .qbtn[aria-expanded="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-wash)}
+  .qbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  .guide{
+    margin:12px 0 2px;padding:13px 13px 11px;border:1px solid var(--rule);
+    animation:guide-in .2s ease both;
+  }
+  .guide[hidden]{display:none}
+  @keyframes guide-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .g-head{margin:0;font-size:11.5px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+  .g-head b{font-weight:600;color:var(--accent)}
+  .g-sub{margin:2px 0 0;font-size:10.5px;line-height:1.62;color:var(--ink3)}
+
+  .gtab{width:100%;border-collapse:collapse;margin-top:9px;table-layout:fixed;font-size:11.5px}
+  .gtab th,.gtab td{padding:5px 0;text-align:right;vertical-align:middle}
+  .gtab thead th{
+    font-size:9.5px;font-weight:500;letter-spacing:.05em;color:var(--ink3);
+    padding-bottom:5px;white-space:nowrap;
+  }
+  .gtab thead tr:first-child th{padding-bottom:7px}
+  .gtab thead .h-l{text-align:left}
+  .gtab thead .h-r{text-align:right}
+  .gtab tbody tr:first-child th,.gtab tbody tr:first-child td{
+    padding-top:9px;border-top:1px solid var(--rule2);
+  }
+  .gtab tbody th{text-align:left;font-size:11.5px;font-weight:600;color:var(--ink2)}
+  .gtab tbody td{
+    color:var(--ink);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+    letter-spacing:-.01em;white-space:nowrap;
+  }
+  .gtab tbody tr+tr th,.gtab tbody tr+tr td{border-top:1px solid var(--rule)}
+  .gtab .u{font-size:9.5px;font-weight:400;color:var(--ink3);margin-left:1px;letter-spacing:0}
+
+  .g-list{list-style:none;margin:10px 0 0;padding:0}
+  .g-list li{position:relative;padding-left:9px;font-size:10.5px;line-height:1.66;color:var(--ink2)}
+  .g-list li+li{margin-top:3px}
+  .g-list li::before{content:"";position:absolute;left:0;top:.66em;width:3px;height:3px;background:var(--rule2)}
+  .g-list b{font-weight:600;color:var(--ink)}
+  .g-src{
+    margin:9px 0 0;padding-top:7px;border-top:1px solid var(--rule);
+    font-size:9.5px;line-height:1.6;color:#A7A096;
+  }
+
   /* ── result ─────────────────────────────── */
   .result{margin-top:40px;border-top:2px solid var(--ink);padding-top:19px}
   .result-label{
@@ -284,6 +337,12 @@
     h1{font-size:44px;line-height:1.4}
     .pick{padding-top:28px}
   }
+  @media (max-width:359px){
+    .gtab{font-size:10.5px}
+    .gtab thead th{font-size:9px;letter-spacing:.03em}
+    .gtab tbody th,.gtab tbody td{font-size:10.5px}
+    .gtab .u{font-size:9px}
+  }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important}
   }
@@ -335,12 +394,53 @@
     </section>
 
     <section class="pick">
-      <div class="pick-head"><span class="no">04</span><h2>소득 기준</h2></div>
+      <div class="pick-head"><span class="no">04</span><h2>소득 기준</h2><button type="button" class="qbtn" id="q-income" aria-expanded="false" aria-controls="income-guide" aria-label="2026년 기준중위소득 150% 판정 기준표 열기" title="기준표 보기">?</button></div>
       <label class="switch-row">
         <span class="sw-t">중위소득 150% 이하<small>산후도우미 정부지원 포함</small></span>
         <input type="checkbox" id="income" checked>
         <span class="switch" aria-hidden="true"></span>
       </label>
+      <div class="guide" id="income-guide" hidden>
+        <p class="g-head">2026년 기준중위소득 <b>150% 이하</b> 판정 기준</p>
+        <p class="g-sub">태아도 가구원으로 셉니다. 부부+첫째 태아면 3인, 둘째 임신이면 4인.</p>
+        <table class="gtab">
+          <caption class="sr">2026년 기준중위소득 150% 이하 판정 기준. 태아 포함 가구원수, 월 소득기준과 건강보험료(장기요양 제외).</caption>
+          <colgroup><col style="width:13%"><col style="width:23%"><col style="width:21.3%"><col style="width:21.3%"><col style="width:21.4%"></colgroup>
+          <thead>
+            <tr>
+              <th class="h-l" scope="col" rowspan="2">가구원</th>
+              <th class="h-r" scope="col" rowspan="2">월 소득</th>
+              <th scope="colgroup" colspan="3">건강보험료 · 장기요양 제외</th>
+            </tr>
+            <tr>
+              <th scope="col">직장</th>
+              <th scope="col">지역</th>
+              <th scope="col">혼합</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">3인</th>
+              <td>803.9<span class="u">만</span></td>
+              <td>290,169</td>
+              <td>240,352</td>
+              <td>296,127</td>
+            </tr>
+            <tr>
+              <th scope="row">4인</th>
+              <td>974.3<span class="u">만</span></td>
+              <td>360,410</td>
+              <td>322,443</td>
+              <td>374,300</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul class="g-list">
+          <li><b>맞벌이</b>는 두 사람 건보료 중 낮은 쪽을 50%만 합산해요. 직장+직장, 지역+지역으로요.</li>
+          <li><b>150%를 넘어도</b> 예외지원은 있어요. 첫째 10일 기준 76.4만 원.</li>
+        </ul>
+        <p class="g-src">금액은 원 단위. 보건복지부·보건소 2026년 고시 기준.</p>
+      </div>
       <p class="pick-note" id="note-income"></p>
     </section>
 
@@ -652,6 +752,18 @@
       syncUI();
       render();
     });
+  });
+
+  // 소득 기준표
+  var qBtn = document.getElementById('q-income');
+  var qGuide = document.getElementById('income-guide');
+  function setGuide(open){
+    qGuide.hidden = !open;
+    qBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  qBtn.addEventListener('click', function(){ setGuide(qGuide.hidden); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !qGuide.hidden){ setGuide(false); qBtn.focus(); }
   });
 
   // 공유
