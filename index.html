@@ -839,6 +839,7 @@
   function setGuide(open){
     qGuide.hidden = !open;
     qBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    qBtn.setAttribute('aria-label', open ? '2026년 기준중위소득 150% 판정 기준표 닫기' : '2026년 기준중위소득 150% 판정 기준표 열기');
   }
   qBtn.addEventListener('click', function(){ setGuide(qGuide.hidden); });
   document.addEventListener('keydown', function(e){
