@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 출산·육아 지원금 10초 계산기 · 유주</title>
+<meta name="description" content="출생 연도와 사는 곳, 아이 순서만 고르면 2027년에 받을 수 있는 출산·육아 지원금을 한 번에 계산합니다.">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 출산·육아 지원금 10초 계산기">
+<meta property="og:description" content="출생 연도, 사는 곳, 아이 순서만 고르면 정부·서울시·강남구 지원금을 한 번에 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F5'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23A5522F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F5;
+    --ink:#18181B;
+    --ink2:#4B4743;
+    --ink3:#8A847B;
+    --rule:#E4DED3;
+    --rule2:#D5CEC0;
+    --accent:#A5522F;
+    --accent-wash:rgba(165,82,47,.06);
+    --sage:#6C7862;
+    --sans:"IBM Plex Sans KR","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    --serif:"Gowun Batang","Nanum Myeongjo","AppleMyungjo","Noto Serif KR",serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  .sheet{max-width:568px;margin:0 auto;padding:0 24px 96px}
+
+  /* ── masthead ───────────────────────────── */
+  .masthead{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:22px 0 13px;border-bottom:1px solid var(--ink);
+  }
+  .brand{font-size:13px;font-weight:700;letter-spacing:.01em}
+  .brand span{color:var(--ink3);font-weight:400;margin-left:5px;letter-spacing:.04em}
+  .meta{font-size:10.5px;color:var(--ink3);letter-spacing:.08em}
+
+  /* ── intro ──────────────────────────────── */
+  .intro{padding:32px 0 4px}
+  .kicker{
+    margin:0;font-size:10.5px;font-weight:600;letter-spacing:.18em;
+    color:var(--accent);text-transform:uppercase;
+  }
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(31px,8.6vw,40px);line-height:1.42;
+    letter-spacing:-.015em;margin:13px 0 13px;
+  }
+  h1 em{
+    font-style:normal;font-weight:700;
+    background-image:linear-gradient(rgba(165,82,47,.22),rgba(165,82,47,.22));
+    background-repeat:no-repeat;
+    background-size:100% .16em;
+    background-position:0 92%;
+    padding-bottom:.04em;
+  }
+  .lede{margin:0;font-size:12.5px;line-height:1.78;color:var(--ink2);max-width:30em}
+
+  /* ── picks ──────────────────────────────── */
+  .picks{margin-top:14px}
+  .pick{padding:21px 0 2px;border-top:1px solid var(--rule)}
+  .pick-head{display:flex;align-items:baseline;gap:9px;margin:0 0 2px}
+  .pick-head .no{
+    font-family:var(--serif);font-size:10.5px;color:var(--accent);
+    letter-spacing:.06em;transform:translateY(-1px);
+  }
+  .pick-head h2{margin:0;font-size:14px;font-weight:600;letter-spacing:-.01em}
+
+  .seg{display:flex;margin-top:4px}
+  .seg-item{
+    flex:1;position:relative;cursor:pointer;padding:9px 2px 10px;
+    border-bottom:1px solid var(--rule);transition:border-color .15s;
+  }
+  .seg-item input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .seg-t{display:block;font-size:16px;font-weight:500;color:var(--ink3);letter-spacing:-.01em;transition:color .15s}
+  .seg-t small{display:block;font-size:10.5px;font-weight:400;color:var(--ink3);letter-spacing:.01em;margin-top:1px;line-height:1.4}
+  .seg-item.is-on{border-bottom:2px solid var(--accent);padding-bottom:9px}
+  .seg-item.is-on .seg-t{color:var(--ink);font-weight:600}
+  .seg-item.is-on .seg-t small{color:var(--accent)}
+  .seg-item input:focus-visible ~ .seg-t{outline:2px solid var(--accent);outline-offset:4px}
+
+  .rows{margin-top:4px}
+  .row{
+    display:flex;align-items:center;gap:12px;cursor:pointer;
+    padding:11px 0;border-top:1px solid var(--rule);
+  }
+  .row:last-child{border-bottom:1px solid var(--rule)}
+  .row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .tick{
+    width:9px;height:9px;flex:none;border:1px solid var(--rule2);
+    background:transparent;transition:background .15s,border-color .15s;
+  }
+  .row-t{font-size:15px;color:var(--ink2);transition:color .15s}
+  .row.is-on .tick{background:var(--accent);border-color:var(--accent)}
+  .row.is-on .row-t{color:var(--ink);font-weight:600}
+  .row input:focus-visible ~ .tick{outline:2px solid var(--accent);outline-offset:3px}
+
+  .switch-row{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    cursor:pointer;padding:13px 0 12px;border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);margin-top:3px;
+  }
+  .switch-row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .sw-t{display:block;font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.45}
+  .sw-t small{display:block;font-size:10.5px;font-weight:400;color:var(--ink3);margin-top:2px}
+  .switch{
+    width:38px;height:21px;flex:none;border-radius:11px;background:#DAD3C6;
+    position:relative;transition:background .18s;
+  }
+  .switch::after{
+    content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;
+    border-radius:50%;background:var(--paper);transition:transform .18s;
+  }
+  .switch-row input:checked ~ .switch{background:var(--accent)}
+  .switch-row input:checked ~ .switch::after{transform:translateX(17px)}
+  .switch-row input:focus-visible ~ .switch{outline:2px solid var(--accent);outline-offset:3px}
+
+  .pick-note{
+    margin:8px 0 0;font-size:10.8px;line-height:1.7;color:var(--ink3);
+  }
+  .pick-note b{color:var(--ink2);font-weight:500}
+
+  /* ── result ─────────────────────────────── */
+  .result{margin-top:40px;border-top:2px solid var(--ink);padding-top:19px}
+  .result-label{
+    margin:0 0 7px;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--accent);
+  }
+  .result-total{
+    margin:0;font-size:clamp(35px,9.6vw,46px);font-weight:700;
+    letter-spacing:-.045em;line-height:1.08;
+  }
+  .result-total .cur{font-size:.52em;font-weight:500;letter-spacing:0;margin-right:4px;vertical-align:.13em;color:var(--ink2)}
+  .result-long{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    margin:17px 0 0;padding-top:11px;border-top:1px solid var(--rule);
+    font-size:12px;color:var(--ink3);
+  }
+  .result-long b{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+  .result-sub{
+    margin:5px 0 0;font-size:11px;line-height:1.65;color:var(--ink3);
+  }
+  .split{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    margin-top:17px;border-top:1px solid var(--rule);
+  }
+  .split>div{padding:11px 10px 0 0}
+  .split>div+div{border-left:1px solid var(--rule);padding-left:12px}
+  .split-k{display:block;font-size:10px;letter-spacing:.07em;color:var(--ink3);margin-bottom:1px}
+  .split-v{font-size:12.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+
+  /* ── fineprint ──────────────────────────── */
+  .fineprint{
+    margin:20px 0 0;padding-left:12px;border-left:2px solid var(--rule2);
+    font-size:11px;line-height:1.78;color:var(--ink3);
+  }
+  .fineprint b{color:var(--ink2);font-weight:500}
+
+  /* ── timeline ───────────────────────────── */
+  .timeline{margin-top:32px}
+  .tl-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding-bottom:9px;border-bottom:1px solid var(--ink);
+  }
+  .tl-head h2{margin:0;font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .tl-head span{font-size:10.5px;color:var(--ink3);letter-spacing:.05em}
+
+  .phase{padding-top:15px;margin-top:22px;border-top:1px solid var(--rule)}
+  .phase:first-child{padding-top:18px;border-top:0}
+  .phase-head{display:flex;align-items:baseline;gap:9px;margin:0 0 2px}
+  .phase-head .ph-no{
+    font-family:var(--serif);font-size:10.5px;color:var(--accent);letter-spacing:.06em;
+  }
+  .phase-head h3{margin:0;font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .phase-head .ph-sum{
+    margin-left:auto;font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:-.02em;
+  }
+
+  .items{list-style:none;margin:0;padding:0}
+  .item{padding:11px 0 10px}
+  .item-line{display:flex;align-items:flex-end;gap:0}
+  .item-name{font-size:14px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+  .leader{flex:1 1 12px;min-width:12px;border-bottom:1px dotted var(--rule2);margin:0 8px 5px}
+  .item-amt{font-size:13.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+  .item-amt .u{font-size:10px;font-weight:400;color:var(--ink3);margin-left:1px;letter-spacing:0}
+  .item-desc{margin:3px 0 0;font-size:11.5px;line-height:1.68;color:var(--ink3)}
+  .item-where{
+    display:inline-block;margin-top:5px;padding-left:7px;border-left:1px solid var(--rule2);
+    font-size:10.5px;color:var(--sage);letter-spacing:.01em;
+  }
+  .tag{
+    display:inline-block;margin-left:6px;font-size:9.5px;font-weight:600;
+    letter-spacing:.08em;color:var(--accent);vertical-align:1px;
+  }
+  .tag.mute{color:var(--ink3)}
+  .item.is-out .item-name{color:var(--ink3)}
+  .item.is-out .item-amt{color:var(--ink3);font-weight:500}
+  .item.is-free .item-amt{color:var(--sage);font-weight:600}
+
+  /* ── to-do ──────────────────────────────── */
+  .todo{margin-top:40px;padding-top:15px;border-top:1px solid var(--ink)}
+  .todo h2{margin:0 0 10px;font-size:13px;font-weight:600}
+  .todo ol{list-style:none;counter-reset:t;margin:0;padding:0}
+  .todo li{
+    counter-increment:t;position:relative;padding:7px 0 7px 26px;
+    font-size:12px;line-height:1.65;color:var(--ink2);border-top:1px solid var(--rule);
+  }
+  .todo li:first-child{border-top:0}
+  .todo li::before{
+    content:counter(t);position:absolute;left:0;top:7px;
+    font-family:var(--serif);font-size:11px;color:var(--accent);
+  }
+  .todo b{font-weight:600;color:var(--ink)}
+
+  /* ── running total ──────────────────────── */
+  .runner{
+    position:fixed;left:0;right:0;bottom:0;z-index:9;
+    background:var(--paper);
+    border-top:1px solid var(--ink);
+    padding:8px 0 calc(9px + env(safe-area-inset-bottom));
+    transition:transform .24s ease;
+  }
+  .runner.is-off{transform:translateY(105%)}
+  .runner-in{
+    max-width:568px;margin:0 auto;padding:0 24px;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
+  }
+  .runner-col{display:flex;flex-direction:column;min-width:0}
+  .runner-col.r{align-items:flex-end;text-align:right}
+  .runner-k{font-size:9.5px;letter-spacing:.12em;color:var(--ink3);line-height:1.5;white-space:nowrap}
+  .runner-v{font-size:19px;font-weight:700;letter-spacing:-.035em;line-height:1.2;white-space:nowrap}
+  .runner-v .cur2{font-size:.7em;font-weight:600;letter-spacing:0;margin-right:4px;color:var(--ink2);vertical-align:.08em}
+  .runner-v2{font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-.02em;line-height:1.6;white-space:nowrap}
+  .runner-v2 .cur2{font-size:.78em;letter-spacing:0;margin-right:1px;color:var(--ink3);vertical-align:.06em}
+
+  /* ── footer ─────────────────────────────── */
+  .foot{
+    margin-top:46px;padding-top:15px;border-top:1px solid var(--ink);
+    font-size:11px;line-height:1.8;color:var(--ink3);
+  }
+  .foot p{margin:0}
+  .foot .src{margin-top:4px}
+  .foot-row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);
+  }
+  .foot a{
+    color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule2);
+    padding-bottom:1px;font-size:12px;
+  }
+  .linkish{
+    appearance:none;background:none;border:0;padding:0 0 1px;cursor:pointer;
+    font-family:inherit;font-size:12px;color:var(--ink);
+    border-bottom:1px solid var(--rule2);
+  }
+  .linkish:active{color:var(--accent)}
+  .sign{margin-top:10px;font-size:10.5px;color:#A7A096;letter-spacing:.02em}
+
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (min-width:760px){
+    .sheet{max-width:600px;padding-bottom:96px}
+    .intro{padding-top:52px}
+    h1{font-size:44px;line-height:1.4}
+    .pick{padding-top:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header class="masthead">
+    <div class="brand">유주<span>계산기</span></div>
+    <div class="meta num">2026.12.06 기준</div>
+  </header>
+
+  <section class="intro">
+    <p class="kicker">2027 출산 · 육아 지원금</p>
+    <h1>아이가 태어나면,<br><em>얼마</em>가 들어올까요?</h1>
+    <p class="lede">출생 연도, 사는 곳, 아이 순서. 세 가지만 고르면 정부와 서울시, 강남구 지원금을 한 장에 모아 계산합니다.</p>
+  </section>
+
+  <div class="picks">
+
+    <section class="pick">
+      <div class="pick-head"><span class="no">01</span><h2 id="h-year">출생 연도</h2></div>
+      <div class="seg" role="radiogroup" aria-labelledby="h-year">
+        <label class="seg-item is-on" data-for="year"><input type="radio" name="year" value="2027" checked><span class="seg-t">2027년<small>새 제도 적용</small></span></label>
+        <label class="seg-item" data-for="year"><input type="radio" name="year" value="2026"><span class="seg-t">2026년<small>지금 제도</small></span></label>
+      </div>
+      <p class="pick-note" id="note-year"></p>
+    </section>
+
+    <section class="pick">
+      <div class="pick-head"><span class="no">02</span><h2 id="h-region">사는 곳</h2></div>
+      <div class="rows" role="radiogroup" aria-labelledby="h-region">
+        <label class="row is-on" data-for="region"><input type="radio" name="region" value="gangnam" checked><span class="tick"></span><span class="row-t">서울 강남구</span></label>
+        <label class="row" data-for="region"><input type="radio" name="region" value="seoul"><span class="tick"></span><span class="row-t">서울 그 외 지역</span></label>
+        <label class="row" data-for="region"><input type="radio" name="region" value="metro"><span class="tick"></span><span class="row-t">경기 · 인천</span></label>
+        <label class="row" data-for="region"><input type="radio" name="region" value="nonmetro"><span class="tick"></span><span class="row-t">그 밖의 지역</span></label>
+      </div>
+      <p class="pick-note" id="note-region"></p>
+    </section>
+
+    <section class="pick">
+      <div class="pick-head"><span class="no">03</span><h2 id="h-child">아이 순서</h2></div>
+      <div class="seg" role="radiogroup" aria-labelledby="h-child">
+        <label class="seg-item is-on" data-for="child"><input type="radio" name="child" value="first" checked><span class="seg-t">첫째</span></label>
+        <label class="seg-item" data-for="child"><input type="radio" name="child" value="second"><span class="seg-t">둘째 이상</span></label>
+      </div>
+      <p class="pick-note" id="note-child"></p>
+    </section>
+
+    <section class="pick">
+      <div class="pick-head"><span class="no">04</span><h2>소득 기준</h2></div>
+      <label class="switch-row">
+        <span class="sw-t">중위소득 150% 이하<small>산후도우미 정부지원 포함</small></span>
+        <input type="checkbox" id="income" checked>
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <p class="pick-note" id="note-income"></p>
+    </section>
+
+  </div>
+
+  <section class="result" id="result">
+    <p class="result-label">출산 전후 2년 동안 받는 돈</p>
+    <p class="result-total num" id="total-near" aria-live="polite" aria-atomic="true"><span class="cur">₩</span>0</p>
+    <p class="result-sub" id="total-near-sub"></p>
+    <p class="result-long"><span>만 9세까지 누적</span><b class="num" id="total-long">₩0</b></p>
+    <div class="split">
+      <div><span class="split-k">현금</span><span class="split-v num" id="split-cash">₩0</span></div>
+      <div><span class="split-k">바우처 · 포인트</span><span class="split-v num" id="split-voucher">₩0</span></div>
+      <div><span class="split-k">물품 · 서비스</span><span class="split-v num" id="split-goods">₩0</span></div>
+    </div>
+  </section>
+
+  <p class="fineprint" id="fineprint"></p>
+
+  <section class="timeline">
+    <div class="tl-head"><h2>언제, 무엇을 받나</h2><span>항목별 합계</span></div>
+    <div id="phases"></div>
+  </section>
+
+  <section class="todo" id="todo">
+    <h2>돈 받기 전에, 먼저 할 셋</h2>
+    <ol>
+      <li><b>정부24 → 맘편한 임신</b> 신청. 이걸 안 하면 서울시 교통비 신청이 반려돼요.</li>
+      <li><b>보건소 임산부 등록</b>은 12주 안에. 초기 검사와 엽산은 지나면 다시 못 받아요.</li>
+      <li><b>몽땅정보통</b>에서 교통비와 엄마 북돋움(책 3권)을 한 번에 신청하세요.</li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <p>2026년 12월 6일 공식 안내로 만들었어요. 금액은 소득·거주 기간·출산 순위에 따라 달라지니 신청 전에 한 번 더 확인하세요.</p>
+    <p class="src">출처 · 정부24, 복지로, 탄생육아 몽땅정보통, 강남구청, 국민건강보험공단</p>
+    <div class="foot-row">
+      <a href="https://blog.naver.com/uzoolog" target="_blank" rel="noopener">유주 블로그 · uzoolog</a>
+      <button type="button" class="linkish" id="share">링크 공유</button>
+    </div>
+    <p class="sign">만든 사람 · 유주</p>
+  </footer>
+
+</main>
+
+<div class="runner" id="runner" aria-hidden="true">
+  <div class="runner-in">
+    <div class="runner-col"><span class="runner-k">출산 전후 2년</span><span class="runner-v num" id="run-near"><span class="cur2">₩</span>0</span></div>
+    <div class="runner-col r"><span class="runner-k">만 9세까지</span><span class="runner-v2 num" id="run-long"><span class="cur2">₩</span>0</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var state = { year:'2027', region:'gangnam', child:'first', income:true };
+
+  var nf = new Intl.NumberFormat('ko-KR');
+  function won(n){ return '₩' + nf.format(n); }
+  function amt(n){ return nf.format(n); }
+
+  var PHASES = [
+    { key:'preg',  no:'01', title:'임신 중' },
+    { key:'birth', no:'02', title:'출산 직후' },
+    { key:'baby',  no:'03', title:'0~1세, 매월' },
+    { key:'child', no:'04', title:'2~9세' }
+  ];
+
+  function build(){
+    var y = state.year, r = state.region, c = state.child, income = state.income;
+    var seoul = (r === 'seoul' || r === 'gangnam');
+    var gangnam = (r === 'gangnam');
+    var second = (c === 'second');
+    var is2027 = (y === '2027');
+    var monthly = (r === 'nonmetro') ? 105000 : 100000;
+
+    var P = { preg:[], birth:[], baby:[], child:[] };
+
+    // 임신 중
+    P.preg.push({n:'임신·출산 진료비', d:'산전검사와 진료비로 쓰는 국민행복카드 바우처. 분만예정일부터 2년.', w:'국민건강보험공단 · 카드사', a:1000000, t:'v'});
+    if (seoul) P.preg.push({n:'서울시 임산부 교통비', d:'버스·지하철·택시·철도에 쓰는 바우처. 신청일 기준 3개월 이상 서울 거주.', w:'몽땅정보통', a: second ? 800000 : 700000, t:'v'});
+    P.preg.push({n:'임산부 친환경농산물', d: is2027 ? '2027년 48만 원 상당으로 확대. 본인부담 20%(9만 6천 원).' : '24만 원 상당. 본인부담 20%(4만 8천 원).', w:'에코이몰 · 구청 공고', a: is2027 ? 480000 : 240000, t:'g', note:'물품'});
+    if (gangnam) P.preg.push({n:'보건소 초기검사 · 엽산', d:'임신 12주 이내 혈액·소변 검사와 엽산제. 지나면 다시 못 받아요.', w:'강남구보건소', a:0, t:'free'});
+
+    // 출산 직후
+    if (is2027){
+      P.birth.push({n:'아이맞이지원금', d:'2027년 7월부터 첫만남이용권 대신 지급. 분기 4회로 나눠 들어와요.', w:'복지로 · 시군구', a: second ? 12000000 : 10000000, t:'c', est:true});
+    } else {
+      P.birth.push({n:'첫만남이용권', d:'출생일부터 1년 안에 쓰는 국민행복카드 바우처.', w:'복지로 · 시군구', a: second ? 3000000 : 2000000, t:'v'});
+    }
+    if (seoul) P.birth.push({n:'서울형 산후조리경비', d:'서울 안에서만 사용. 산후조리원 기본 이용료는 빠져요.', w:'몽땅정보통', a: second ? 1200000 : 1000000, t:'v'});
+    if (gangnam) P.birth.push({n:'강남구 출산양육지원금', d:'계좌로 들어오는 현금. 출생신고일 1년 전부터 강남구 거주가 조건.', w:'동주민센터 · 정부24', a: 2000000, t:'c'});
+    if (income){
+      P.birth.push({n:'산모·신생아 건강관리', d: (second ? '산후도우미 15일' : '산후도우미 10일') + ' 기준 정부지원. 출산 순위와 이용 기간에 따라 달라져요.', w:'복지로 · 보건소', a: second ? 1500000 : 1000000, t:'s'});
+    } else {
+      P.birth.push({n:'산모·신생아 건강관리', d:'소득 기준을 넘으면 정부지원이 줄고 본인부담이 커져요. 계산에서 뺐습니다.', w:'복지로 · 보건소', a:0, t:'s', out:true});
+    }
+    if (seoul) P.birth.push({n:'서울 엄마아빠택시', d:'카시트 택시 포인트. 영아 1명당 연 10만 원, 24개월까지.', w:'몽땅정보통', a:100000, t:'v'});
+    if (gangnam) P.birth.push({n:'강남구 산후건강관리비', d:'산후도우미 본인부담을 최대 100만 원까지 환급. 서울형 산후조리경비와 중복 결제 불가.', w:'정부24 · 방문 신청', a:1000000, t:'c', out:true, tag:'별도', max:true});
+
+    // 0~1세
+    if (is2027){
+      P.baby.push({n:'아동기본수당 (0~1세)', d:'월 50만 원 × 24개월. 현금 10만 + 지역상품권 10만 + 가정양육 30만.', w:'복지로', a:12000000, t:'c', est:true});
+    } else {
+      P.baby.push({n:'부모급여 (0~1세)', d:'0세 월 100만 원, 1세 월 50만 원. 24개월 동안.', w:'복지로', a:18000000, t:'c'});
+      P.baby.push({n:'아동수당 (0~1세)', d:'월 ' + (monthly/10000) + '만 원 × 24개월.', w:'복지로 · 주민센터', a: monthly * 24, t:'c'});
+    }
+
+    // 2~9세
+    if (is2027){
+      P.child.push({n:'아동기본수당 (2~9세)', d:'월 20만 원 × 96개월. 만 13세까지 이어집니다.', w:'복지로', a:19200000, t:'c', est:true});
+    } else {
+      P.child.push({n:'아동수당 (2~9세)', d:'월 ' + (monthly/10000) + '만 원 × 84개월. 만 9세 생일이 있는 달 전까지.', w:'복지로', a: monthly * 84, t:'c'});
+    }
+
+    return P;
+  }
+
+  function sum(list){
+    return list.reduce(function(s,it){ return s + (it.out ? 0 : it.a); }, 0);
+  }
+
+  function itemHTML(it){
+    var cls = 'item' + (it.out ? ' is-out' : '') + (it.t === 'free' ? ' is-free' : '');
+    var tag = '';
+    if (it.est) tag = '<span class="tag">예상</span>';
+    else if (it.tag) tag = '<span class="tag mute">' + it.tag + '</span>';
+    var amount;
+    if (it.a === 0) amount = it.out ? '<span style="font-size:11px">지원 없음</span>' : '무료';
+    else amount = '<span class="num">' + (it.max ? '최대 ' : '') + amt(it.a) + '</span><span class="u">원</span>';
+    return '<li class="' + cls + '">' +
+      '<div class="item-line">' +
+        '<span class="item-name">' + it.n + tag + '</span>' +
+        '<span class="leader"></span>' +
+        '<span class="item-amt">' + amount + '</span>' +
+      '</div>' +
+      '<p class="item-desc">' + it.d + '</p>' +
+      '<span class="item-where">' + it.w + '</span>' +
+    '</li>';
+  }
+
+  function render(){
+    var P = build();
+    var near = sum(P.preg) + sum(P.birth) + sum(P.baby);
+    var long = near + sum(P.child);
+    var cash = 0, voucher = 0, goods = 0;
+    ['preg','birth','baby'].forEach(function(k){
+      P[k].forEach(function(it){
+        if (it.out) return;
+        if (it.t === 'c') cash += it.a;
+        else if (it.t === 'v') voucher += it.a;
+        else if (it.t === 's' || it.t === 'g') goods += it.a;
+      });
+    });
+
+    document.getElementById('total-near').innerHTML = '<span class="cur">₩</span>' + amt(near);
+    document.getElementById('total-long').textContent = won(long);
+    document.getElementById('split-cash').textContent = won(cash);
+    document.getElementById('split-voucher').textContent = won(voucher);
+    document.getElementById('split-goods').textContent = won(goods);
+    document.getElementById('run-near').innerHTML = '<span class="cur2">₩</span>' + amt(near);
+    document.getElementById('run-long').innerHTML = '<span class="cur2">₩</span>' + amt(long);
+
+    var sub = document.getElementById('total-near-sub');
+    if (state.year === '2027'){
+      sub.textContent = '출산일부터 24개월 · 2027년 7월 개편 예상 포함';
+    } else {
+      sub.textContent = '출산일부터 24개월 · 지금 제도 기준';
+    }
+
+    var box = document.getElementById('phases');
+    var html = '';
+    PHASES.forEach(function(ph){
+      var list = P[ph.key];
+      if (!list.length) return;
+      html += '<section class="phase">' +
+        '<div class="phase-head"><span class="ph-no">' + ph.no + '</span><h3>' + ph.title + '</h3>' +
+        '<span class="ph-sum num">' + won(sum(list)) + '</span></div>' +
+        '<ul class="items">' + list.map(itemHTML).join('') + '</ul>' +
+      '</section>';
+    });
+    box.innerHTML = html;
+
+    // notes
+    var ny = document.getElementById('note-year');
+    ny.innerHTML = state.year === '2027'
+      ? '2027년 7월부터 <b>첫만남이용권, 부모급여, 아동수당</b>이 아이맞이지원금과 아동기본수당으로 바뀝니다. 예산 확정안 기준이에요.'
+      : '지금 시행 중인 제도예요. 2026년 출생아는 첫만남이용권과 부모급여, 아동수당을 받습니다.';
+
+    var nr = document.getElementById('note-region');
+    var regionNotes = {
+      gangnam: '출생신고일 기준 <b>1년 전부터 강남구</b>에 살아야 강남구 지원금을 받아요. 전입일을 확인하세요.',
+      seoul: '서울시 지원금은 신청일 기준 <b>3개월 이상 서울 거주</b>가 조건이에요.',
+      metro: '서울시·강남구 지원금은 빠집니다. 사는 시·군·구 지원금은 따로 확인해 보세요.',
+      nonmetro: '서울시·강남구 지원금은 빠집니다. 아동수당은 비수도권 기준 <b>월 10만 5천 원</b>으로 계산했어요.'
+    };
+    nr.innerHTML = regionNotes[state.region];
+
+    document.getElementById('note-child').innerHTML = state.child === 'second'
+      ? '둘째 이상은 첫만남이용권과 아이맞이지원금, 산후조리경비가 조금 더 나옵니다.'
+      : '첫째 기준이에요. 둘째부터는 교통비와 산후조리경비가 올라가요.';
+
+    document.getElementById('note-income').innerHTML = state.income
+      ? '산후도우미 정부지원 약 100만 원(첫째·10일 기준)을 넣었어요.'
+      : '중위 150%를 넘으면 산후도우미 지원이 줄어 계산에서 뺐어요.';
+
+    var fp = document.getElementById('fineprint');
+    fp.innerHTML = state.year === '2027'
+      ? '<b>2027년 1~6월에 태어나면</b> 기존 급여를 먼저 받고 7월에 차액을 정산해요. 아이맞이지원금과 아동기본수당은 시행령과 신청 방식이 출산 전에 확정되니, 몽땅정보통과 복지로 공지를 한 번 더 확인하세요.'
+      : '금액은 출생 순위와 거주 기간, 소득 기준에 따라 달라져요. 신청 전에 복지로와 몽땅정보통에서 확인하세요.';
+
+    // todo: 서울 아니면 3번 문구 교체
+    var todo = document.getElementById('todo');
+    todo.style.display = (state.region === 'seoul' || state.region === 'gangnam') ? '' : 'none';
+
+    // URL hash
+    var h = '#y=' + state.year + '&r=' + state.region + '&c=' + state.child + '&i=' + (state.income ? 1 : 0);
+    try { history.replaceState(null, '', h); } catch(e){}
+  }
+
+  function syncUI(){
+    document.querySelectorAll('[data-for]').forEach(function(el){
+      var name = el.getAttribute('data-for');
+      var input = el.querySelector('input');
+      el.classList.toggle('is-on', input.checked);
+    });
+    document.getElementById('income').checked = state.income;
+  }
+
+  function readInputs(){
+    state.year = document.querySelector('input[name="year"]:checked').value;
+    state.region = document.querySelector('input[name="region"]:checked').value;
+    state.child = document.querySelector('input[name="child"]:checked').value;
+    state.income = document.getElementById('income').checked;
+  }
+
+  // hash 복원
+  (function restore(){
+    var q = location.hash.replace(/^#/, '');
+    if (!q) return;
+    var p = {};
+    q.split('&').forEach(function(kv){ var a = kv.split('='); p[a[0]] = a[1]; });
+    if (p.y === '2026' || p.y === '2027') state.year = p.y;
+    if (['gangnam','seoul','metro','nonmetro'].indexOf(p.r) >= 0) state.region = p.r;
+    if (p.c === 'first' || p.c === 'second') state.child = p.c;
+    if (p.i === '0') state.income = false;
+    if (p.i === '1') state.income = true;
+
+    document.querySelectorAll('input[name="year"]').forEach(function(i){ i.checked = (i.value === state.year); });
+    document.querySelectorAll('input[name="region"]').forEach(function(i){ i.checked = (i.value === state.region); });
+    document.querySelectorAll('input[name="child"]').forEach(function(i){ i.checked = (i.value === state.child); });
+  })();
+
+  document.querySelectorAll('input[name="year"],input[name="region"],input[name="child"],#income').forEach(function(input){
+    input.addEventListener('change', function(){
+      readInputs();
+      syncUI();
+      render();
+    });
+  });
+
+  // 공유
+  document.getElementById('share').addEventListener('click', function(){
+    var btn = this;
+    var url = location.href;
+    if (navigator.share){
+      navigator.share({ title:'2027 출산·육아 지원금 10초 계산기', url:url }).catch(function(){});
+      return;
+    }
+    var done = function(){
+      var t = btn.textContent;
+      btn.textContent = '복사했어요';
+      setTimeout(function(){ btn.textContent = t; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  syncUI();
+  render();
+
+  // Running total hides once the full result is on screen
+  var runner = document.getElementById('runner');
+  var result = document.getElementById('result');
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        runner.classList.toggle('is-off', e.isIntersecting && e.intersectionRatio > .45);
+      });
+    }, { threshold:[0, .45, .7] }).observe(result);
+  }
+})();
+</script>
+</body>
+</html>
